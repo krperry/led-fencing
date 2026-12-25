@@ -1,0 +1,22 @@
+# Changelog
+
+The version is in `main.py` and `pyproject.toml`, and a test checks that they
+match.
+
+## 1.0.0, 25 December 2026
+
+The first version. The automatic tests pass, but blind players have not tested
+it yet, and their reports are very welcome.
+
+- Bouts against four opponents at three levels, a career, and bouts for two
+  who take turns
+- Fast and long touches, a timed defense, quick steps and energy
+- Short bouts to 5 points, and long ones to 15 in three periods
+- Advanced moves: three zones
+- A scripted player can win by ear alone
+- Speech through JAWS, NVDA, other screen readers or Windows
+- Stereo, or mono with ticks to count
+- Practice, sound lessons and a sound quiz
+- An opening announcement and the script that makes it
+- A Windows installer
+- Open source under the MIT License

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>LED Fencing help</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 44rem; margin: 0 auto; padding: 1.5rem;
+       font: 1.125rem/1.6 Arial, Helvetica, sans-serif; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin-top: 2.2rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid; padding: .45rem .7rem; text-align: left;
+         vertical-align: top; }
+li { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>LED Fencing help</h1>
+<nav aria-labelledby="contents">
+<h2 id="contents">On this page</h2>
+<ul>
+<li><a href="#start">Start</a></li>
+<li><a href="#how-to-play">How to play</a></li>
+<li><a href="#keys">Keys</a></li>
+<li><a href="#rules">Rules</a></li>
+<li><a href="#kinds-of-matches">Kinds of matches</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#menus">Menus</a></li>
+<li><a href="#by-ear">Playing LED Fencing by ear</a></li>
+</ul>
+</nav>
+<p>A fencing bout on one line of lights, in the style of old LED handhelds. Everything is distance and timing. Hear the gap close, touch first, and defend at the right moment. You can play it entirely by ear. Sighted players get a piste made of lights. Both play the same game by the same rules. It is an abstract arcade game with rules of its own, and it does not teach real fencing.</p>
+<h2 id="start">Start</h2>
+<p>On Windows, download the installer from the <a href="https://github.com/krperry/led-fencing/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
+<p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
+<pre><code>uv run main.py</code></pre>
+<p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
+<p>New to the game? Open Practice, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<h2 id="how-to-play">How to play</h2>
+<ol><li>Press the Space bar to start. Two low notes say get ready, and a bell says go.</li>
+<li>You are on the left. Press Right Arrow to go toward the ringing metal. One more ring means that your long touch reaches, and two more that your fast one does.</li>
+<li>Press the Space bar for a fast touch, or Z for a long one.</li>
+<li>When you hear a rising sound, your opponent is about to touch you. Press X just before it ends.</li>
+<li>After every touch, both go back to the start.</li></ol>
+<h2 id="keys">Keys</h2>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Left and Right Arrow</th><td>Walk. Hold one to keep going.</td></tr>
+<tr><th scope="row">Space bar</th><td>Start. A fast touch, from 1 or 2 squares away</td></tr>
+<tr><th scope="row">Z</th><td>A long touch, from 2 or 3 squares away</td></tr>
+<tr><th scope="row">X</th><td>Defend for a third of a second</td></tr>
+<tr><th scope="row">C</th><td>A quick step back, or the way of the arrow you hold</td></tr>
+<tr><th scope="row">Q and W</th><td>One zone down, and one up, with the advanced moves</td></tr>
+<tr><th scope="row">S</th><td>Score</td></tr>
+<tr><th scope="row">L</th><td>Where your opponent is, which of your touches reaches, and where you are</td></tr>
+<tr><th scope="row">E</th><td>Energy of both</td></tr>
+<tr><th scope="row">P</th><td>What both are doing</td></tr>
+<tr><th scope="row">T</th><td>Time left</td></tr>
+<tr><th scope="row">K</th><td>Numbers of this match</td></tr>
+<tr><th scope="row">Backspace</th><td>The last message again</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the match and open the game menu</td></tr></tbody></table>
+<p>The question keys never change the match, and they work before a bout starts too.</p>
+<h2 id="rules">Rules</h2>
+<ul><li>The piste is one line of 15 squares. You start on square 5 and your opponent on square 11. Nobody can pass the other.</li>
+<li>The first to 5 points wins. After 90 seconds, the side with more points wins. After a tie, the next one who scores does.</li>
+<li>A long bout goes to 15 points, in up to three periods. The points go on from one period to the next.</li></ul>
+<table><thead><tr><th scope="col"></th><th scope="col">Reach</th><th scope="col">Windup</th><th scope="col">It can score for</th><th scope="col">Recovery</th><th scope="col">Points</th><th scope="col">Energy</th></tr></thead><tbody><tr><th scope="row">Fast touch</th><td>1 or 2 squares</td><td>0.25 seconds</td><td>0.10 seconds</td><td>0.30 seconds</td><td>1</td><td>8</td></tr>
+<tr><th scope="row">Long touch</th><td>2 or 3 squares</td><td>0.40 seconds</td><td>0.10 seconds</td><td>0.55 seconds</td><td>1</td><td>18</td></tr></tbody></table>
+<ul><li>Windups last longer on every level, for both sides: 2.4 times as long on easy, 1.8 times on standard and 1.35 times on challenging.</li>
+<li>A defense lasts 0.35 seconds, however long you hold X. After it, you need 0.3 seconds before the next one.</li>
+<li>If both score at the same moment, nobody gets a point, and both go back to the start.</li>
+<li>After a point, the clock stands still until the bell.</li>
+<li>A step takes 0.16 seconds, and a quick step can be used every 0.9 seconds.</li>
+<li>Energy goes from 100 to 0. Everything costs some, and it comes back while you stand or walk.</li></ul>
+<h3 id="the-end-of-the-piste">The end of the piste</h3>
+<p>At the end you hear a thud, and you stop there. Only a new press takes you off the piste. The first time is a warning. After that, each time gives the other side a point. Holding the key never takes you off.</p>
+<h3 id="advanced-moves">Advanced moves</h3>
+<ul><li>There are three zones: lower, middle and upper. Q goes one down, and W one up.</li>
+<li>You touch and defend in the zone you are in. A defense only stops touches in its own zone.</li>
+<li>The computer uses the zones too, and you hear when it changes.</li></ul>
+<h3 id="the-opponents">The opponents</h3>
+<ul><li><strong>Ada Lantern</strong> comes and goes at an even pace.</li>
+<li><strong>Pike Marlow</strong> runs at you and attacks at once.</li>
+<li><strong>Vera Hollow</strong> keeps away, defends, and answers.</li>
+<li><strong>Juno Sparrow</strong> changes pace all the time.</li></ul>
+<p>They follow the same rules as you, pay the same energy, and react only to what you can be seen and heard doing. Before they react, they need between 0.25 and 0.5 seconds, depending on the level. They do not know which keys you press.</p>
+<h2 id="kinds-of-matches">Kinds of matches</h2>
+<ul><li><strong>Fight the computer:</strong> the first opponent, standard level.</li>
+<li><strong>Easy match:</strong> the same opponent with slower windups.</li>
+<li><strong>Challenging match:</strong> the hardest opponent, with the advanced moves.</li>
+<li><strong>Career:</strong> one opponent after the other, until you lose. It gets harder.</li>
+<li><strong>Two players:</strong> both fight the same opponent, one after the other. The better result wins.</li>
+<li><strong>Custom match:</strong> difficulty, opponent, moves, and more: a short or a long bout, and the length of a period.</li>
+<li><strong>Practice:</strong> moving around, scoring, reading one windup, reading mixed windups, and sparring. There are no clocks.</li></ul>
+<h2 id="settings">Settings</h2>
+<p>The game remembers your choices and high scores in <code>%APPDATA%\LED Fencing</code>.</p>
+<ul><li>Sounds for blind players: on or off. When off, a game has only the arcade sounds and no speech.</li>
+<li>Announcements: full, short or off</li>
+<li>Speakers: stereo or mono. Mono replaces left and right with ticks that you can count.</li>
+<li>Pulse of the opponent: on or off. When off, you hear only steps, windups and results.</li>
+<li>Volumes: a master volume and one for each kind of sound. Each can be turned off.</li>
+<li>Display: brightness, high contrast, full screen. The window can be any size.</li>
+<li>Opening announcement: on, off, or play it now</li>
+<li>Try the sound device again: if it did not open at the start</li>
+<li>Restore the default settings: asks first</li></ul>
+<p>Settings change what you hear and see. They never make the game easier. Your screen reader sets the volume of the speech.</p>
+<h2 id="menus">Menus</h2>
+<p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
+<h2 id="by-ear">Playing LED Fencing by ear</h2>
+<p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
+<h3 id="the-first-ten-minutes">The first ten minutes</h3>
+<ol><li>In the main menu, open Practice, then Learn the sounds. Play the opponent's pulse, and then the windups.</li>
+<li>Open Moving around. Press Space. Walk until you are in reach, and then around. L tells where your opponent is.</li>
+<li>Open Scoring, and touch the opponent.</li>
+<li>Open Reading one windup. It is the same one, again and again. Press X just before the sound ends. You hear how early or late you were.</li>
+<li>Open Reading mixed windups, and then Sparring.</li></ol>
+<h3 id="where-everything-is">Where everything is</h3>
+<ul><li><strong>The gap is a note and a speed.</strong> The metal rings higher and more often as the gap closes. Each number of squares has a note of its own.</li>
+<li><strong>Left and right are sides.</strong> You start on the left, and your opponent is always to your right.</li>
+<li><strong>Steps have a direction.</strong> The opponent's steps go up when they come closer, and down when they go away.</li></ul>
+<h3 id="every-sound">Every sound</h3>
+<table><thead><tr><th scope="col">What it is</th><th scope="col">What you hear</th><th scope="col">In mono</th></tr></thead><tbody><tr><th scope="row">The opponent</th><td>A ring of metal, higher and more often as the gap closes</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">Your long touch reaches</th><td>One more ring</td><td>The same</td></tr>
+<tr><th scope="row">Your fast touch reaches</th><td>Two more rings</td><td>The same</td></tr>
+<tr><th scope="row">Your step</th><td>A shoe on metal</td><td>Ticks tell how far from the middle of the piste</td></tr>
+<tr><th scope="row">The opponent steps closer</th><td>A step, then a higher note</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">The opponent steps away</th><td>A step, then a lower note</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">The opponent takes a quick step</th><td>A rush of air that falls</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">Windup of a fast touch</th><td>One smooth rise, ending at the touch</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">Windup of a long touch</th><td>A lower rise in four beats, ending at the touch</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">You start a touch</th><td>One short low note, or two for the slow one</td><td>The same</td></tr>
+<tr><th scope="row">You score</th><td>Bright rising bells, one more than the points</td><td>The same</td></tr>
+<tr><th scope="row">The opponent scores</th><td>A thud and falling notes</td><td>The same</td></tr>
+<tr><th scope="row">Your guard stops it</th><td>Two wooden clacks</td><td>The same</td></tr>
+<tr><th scope="row">The opponent's guard stops you</th><td>One dull clank</td><td>The same</td></tr>
+<tr><th scope="row">You miss</th><td>A soft rush of air</td><td>The same</td></tr>
+<tr><th scope="row">The opponent misses</th><td>A thin rush that falls</td><td>The same</td></tr>
+<tr><th scope="row">Your guard goes up or down</th><td>Two soft notes, rising or falling</td><td>The same</td></tr>
+<tr><th scope="row">The opponent's guard goes up</th><td>Two hard, level knocks</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">The opponent's guard goes down</th><td>One hard knock</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">Your quick step</th><td>A rush of air that rises</td><td>The same</td></tr>
+<tr><th scope="row">The edge of the piste</th><td>A low thud</td><td>The same</td></tr>
+<tr><th scope="row">The opponent is in your way</th><td>Two low bumps</td><td>The same</td></tr>
+<tr><th scope="row">Not yet: you are still busy</th><td>A tiny low buzz</td><td>The same</td></tr>
+<tr><th scope="row">Too tired for that</th><td>Two falling buzzes</td><td>The same</td></tr>
+<tr><th scope="row">Your energy is below 25</th><td>Your heart. It beats faster as you get more tired.</td><td>The same</td></tr>
+<tr><th scope="row">Lower</th><td>A growl, in windups and when someone changes zones</td><td>The same</td></tr>
+<tr><th scope="row">Middle</th><td>A clear tone</td><td>The same</td></tr>
+<tr><th scope="row">Upper</th><td>A thin trembling whistle</td><td>The same</td></tr>
+<tr><th scope="row">Both at once: no point</th><td>Two bells that do not fit together</td><td>The same</td></tr>
+<tr><th scope="row">Someone left the piste</th><td>A referee's whistle</td><td>The same</td></tr>
+<tr><th scope="row">Get ready, and go</th><td>Two low notes, then a bell</td><td>The same</td></tr>
+<tr><th scope="row">10, 5, 3, 2 and 1 seconds left</th><td>A tick</td><td>The same</td></tr>
+<tr><th scope="row">The end of a round</th><td>The bell, three times</td><td>The same</td></tr></tbody></table>
+<p>While a windup sounds, the opponent's other sounds are quiet, so nothing hides it. A windup always lasts exactly as long as the real one. If you stop it with a touch, its sound stops too.</p>
+<h3 id="getting-in-reach">Getting in reach</h3>
+<ol><li>Go right until you hear one more ring. Now the gap is 3, and only your long touch reaches.</li>
+<li>Press Z, or take one step more and press Space.</li>
+<li>Or wait at a gap of 4. When the opponent steps in, you hear it, and can touch first.</li>
+<li>After your touch, take a step back with C.</li></ol>
+<h3 id="guarding">Guarding</h3>
+<p>A defense lasts only a third of a second, and it works at once. So wait until near the end of the rising sound. The long touch comes in four beats: press X on the last one.</p>
+<p>After you stop a touch, or after one misses, the other side needs a moment. Two clacks mean: now!</p>
+<h3 id="lower-middle-and-upper">Lower, middle and upper</h3>
+<p>Learn the simple moves first. With the advanced moves, every windup is a growl for lower, a clear tone for middle, or a whistle for upper. Press Q or W first, and then X. The middle is one step from both others, so go back there after each touch.</p>
+<h3 id="resting">Resting</h3>
+<p>Your heart tells you that your energy is low. Step away with C, and stand still or walk. Do not touch or guard for a few seconds. E tells how much you have.</p>
+<h3 id="exercises">Exercises</h3>
+<ol><li><strong>Point at it.</strong> In Moving around, say where the opponent is, then press L.</li>
+<li><strong>Only guard.</strong> In Sparring, do not touch at all. Stop five in a row.</li>
+<li><strong>One answer.</strong> In Sparring, guard, answer once with Space, and step away.</li>
+<li><strong>Without the pulse.</strong> Turn off Pulse of the opponent in Settings, and find them by their steps.</li></ol>
+<h3 id="left-and-right-with-one-ear-or-one-speaker">Left and right with one ear or one speaker</h3>
+<p>Choose mono under Speakers in Settings. Ticks then take the place of left and right:</p>
+<ul><li><strong>Low ticks before a sound:</strong> it is to the left.</li>
+<li><strong>High ticks after a sound:</strong> it is to the right.</li>
+<li><strong>How many ticks:</strong> one is near, two is farther, three is far.</li>
+<li><strong>No ticks:</strong> it is straight ahead.</li></ul>
+<h3 id="speech">Speech</h3>
+<p>The game speaks through JAWS, NVDA or another running screen reader, or else Windows speech. Nothing you must react to is ever told by speech alone. When you ask a question during play, the game's sounds get softer for a moment so you can hear the answer.</p>
+<p>Settings, then Announcements, has three choices:</p>
+<ul><li><strong>Full:</strong> every result.</li>
+<li><strong>Short:</strong> fewer words.</li>
+<li><strong>Off:</strong> only what you must act on.</li></ul>
+<p>Backspace says the last message again.</p>
+<h3 id="if-something-is-wrong">If something is wrong</h3>
+<ul><li><strong>No sounds:</strong> open Settings and choose Try the sound device again. Then look at the master volume.</li>
+<li><strong>No speech:</strong> make sure your screen reader is running, and that Sounds for blind players is on.</li>
+<li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
+<li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
+<h3 id="what-has-not-been-tested">What has not been tested</h3>
+<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-fencing/issues">the project's issues page</a>.</p>
+</main>
+</body>
+</html>
