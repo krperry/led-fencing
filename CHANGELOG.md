@@ -3,6 +3,11 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.1.1, 26 December 2026
+
+- In the practice of windups, a guard that was up before the windup counts as
+  too early. Until now you heard that you did not guard.
+
 ## 1.1.0, 25 December 2026
 
 - The menu is simpler. Play starts the chosen game at once. The line Game
