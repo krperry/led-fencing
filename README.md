@@ -48,12 +48,12 @@ New to the game? Open Help, then Learn the sounds.
 | C | A quick step back, or the way of the arrow you hold |
 | Q and W | One zone down, and one up, with the advanced moves |
 | S | Score |
-| L | Where your opponent is, which of your touches reaches, and where you are |
+| D | Where your opponent is, which of your touches reaches, and where you are |
 | E | Energy of both |
-| P | What both are doing |
+| G | What both are doing |
 | T | Time left |
 | K | Numbers of this match |
-| Backspace | The last message again |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the match and open the game menu |
 
